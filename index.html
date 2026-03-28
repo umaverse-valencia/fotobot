@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UmaValencia Cam - Capture Your Moment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1 class="neon-text">UmaValencia Cam</h1>
+            <p class="tagline">Capture Your Best Moment</p>
+        </header>
+
+        <main class="main-grid">
+            <section class="camera-section glass-panel">
+                <div class="video-wrapper" id="videoWrapper">
+                    <video id="videoElement" autoplay playsinline></video>
+                    <div id="liveFrame" class="live-frame"></div>
+                    <div id="liveText" class="live-text"></div>
+                    <div id="liveTimestamp" class="live-timestamp"></div>
+                    
+                    <div id="loader" class="loader">Memuat Kamera...</div>
+                    <div id="countdown" class="countdown"></div>
+                    <div id="flashEffect" class="flash"></div>
+                </div>
+
+                <div class="controls">
+                    <button id="btnEnableCamera" class="btn primary" style="display: none;">📷 Enable Camera</button>
+                    <button id="btnFlip" class="btn outline">🔄 Flip</button>
+                    <button id="btnCapture" class="btn primary">📸 Capture</button>
+                    <button id="btnPhotobooth" class="btn neon">🎞️ 4-Shot</button>
+                </div>
+                <p id="errorMsg" class="error-msg"></p>
+            </section>
+
+            <section class="settings-section glass-panel">
+                <h3>⚙️ Pengaturan Custom</h3>
+                
+                <div class="setting-group">
+                    <label>🎨 Frame / Bingkai:</label>
+                    <select id="selFrame">
+                        <option value="none">Tanpa Frame</option>
+                        <option value="minimalist">Minimalist White</option>
+                        <option value="polaroid">Polaroid Style</option>
+                        <option value="neon">Neon Glow</option>
+                        <option value="idol">Idol Aesthetic (Pink)</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label>✨ Filter & Warna:</label>
+                    <select id="selFilter">
+                        <option value="none">Normal</option>
+                        <option value="grayscale(100%)">Grayscale / B&W</option>
+                        <option value="sepia(100%)">Sepia Vintage</option>
+                        <option value="contrast(120%) brightness(110%)">Bright & Pop</option>
+                        <option value="blur(1px) brightness(120%) contrast(90%)">Soft Glow (Korea)</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label>🎞️ Layout Photobooth:</label>
+                    <select id="selLayout">
+                        <option value="vertical">Vertical Strip</option>
+                        <option value="grid">2x2 Grid</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label>✍️ Teks Kustom:</label>
+                    <input type="text" id="inpText" placeholder="Ketik teks di sini...">
+                    <div class="color-picker">
+                        <label>Warna: <input type="color" id="inpTextColor" value="#ffffff"></label>
+                        <label>Posisi: 
+                            <select id="selTextPos">
+                                <option value="top">Atas</option>
+                                <option value="center">Tengah</option>
+                                <option value="bottom">Bawah</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label>🕒 Timestamp:</label>
+                    <select id="selTimePos">
+                        <option value="bottom-right">Kanan Bawah</option>
+                        <option value="bottom-left">Kiri Bawah</option>
+                        <option value="none">Sembunyikan</option>
+                    </select>
+                </div>
+            </section>
+        </main>
+
+        <section class="gallery-section glass-panel">
+            <div class="gallery-header">
+                <h3>🖼️ Galeri Hasil</h3>
+                <button id="btnClear" class="btn danger small">Hapus Semua</button>
+            </div>
+            <div id="galleryGrid" class="gallery-grid">
+                </div>
+        </section>
+    </div>
+
+    <div id="previewModal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <img id="modalImg" src="" alt="Preview">
+            <div class="modal-actions">
+                <a id="downloadLink" class="btn primary" download="UmaValencia_Moment.jpg">⬇️ Download Foto</a>
+            </div>
+        </div>
+    </div>
+
+    <audio id="shutterSound" src="https://www.soundjay.com/misc/sounds/camera-shutter-click-08.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
